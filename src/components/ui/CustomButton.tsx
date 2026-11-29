@@ -1,3 +1,4 @@
+import { GlobalStyles } from "@/constants/styles";
 import {
   Pressable,
   StyleProp,
@@ -6,7 +7,6 @@ import {
   View,
   ViewStyle,
 } from "react-native";
-import { GlobalStyles } from "@/constants/styles";
 
 type ButtonMode = "flat" | "filled";
 
@@ -15,6 +15,7 @@ type ButtonProps = {
   onPress: () => void;
   mode?: ButtonMode;
   style?: StyleProp<ViewStyle>;
+  buttonStyle?: StyleProp<ViewStyle>;
 };
 
 export default function CustomButton({
@@ -22,6 +23,7 @@ export default function CustomButton({
   onPress,
   mode = "filled",
   style,
+  buttonStyle,
 }: ButtonProps) {
   return (
     <View style={style}>
@@ -29,7 +31,9 @@ export default function CustomButton({
         onPress={onPress}
         style={({ pressed }) => pressed && styles.pressed}
       >
-        <View style={[styles.button, mode === "flat" && styles.flat]}>
+        <View
+          style={[styles.button, mode === "flat" && styles.flat, buttonStyle]}
+        >
           <Text style={[styles.buttonText, mode === "flat" && styles.flatText]}>
             {children}
           </Text>

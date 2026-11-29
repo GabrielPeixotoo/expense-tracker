@@ -1,1 +1,96 @@
-export default function Login() {}
+import CustomButton from "@/components/ui/CustomButton";
+import Input from "@/components/ui/Input";
+import { GlobalStyles } from "@/constants/styles";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+
+type LoginFormState = {
+  email: { value: string; isValid: boolean };
+  password: { value: string; isValid: boolean };
+};
+
+export default function Login() {
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const [inputValues, setInputValues] = useState<LoginFormState>({
+    email: { value: "", isValid: true },
+    password: { value: "", isValid: true },
+  });
+
+  function amountChangedHandler(
+    inputIdentifier: keyof LoginFormState,
+    inputedValue: string,
+  ) {
+    setInputValues((currentValue) => {
+      return {
+        ...currentValue,
+        [inputIdentifier]: { value: inputedValue, isValid: true },
+      };
+    });
+  }
+
+  function loginHandler() {
+    const email = inputValues.email.value.trim();
+    const password = inputValues.password.value.trim();
+
+    const emailIsValid = EMAIL_REGEX.test(email);
+    const passwordIsValid = password.length >= 6;
+
+    if (!emailIsValid || !passwordIsValid) {
+      setInputValues((currentValues) => {
+        return {
+          email: { value: currentValues.email.value, isValid: emailIsValid },
+          password: {
+            value: currentValues.password.value,
+            isValid: passwordIsValid,
+          },
+        };
+      });
+    }
+  }
+  function signUpHandler() {}
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.formContainer}>
+        <Input
+          label="Email Address"
+          labelStyle={styles.labelStyle}
+          autoCapitalize="none"
+          keyboardType="email-address"
+          invalid={!inputValues.email.isValid}
+          onChangeText={(value) => amountChangedHandler("email", value)}
+        ></Input>
+        <Input
+          label="Password"
+          labelStyle={styles.labelStyle}
+          invalid={!inputValues.password.isValid}
+          secureTextEntry
+          onChangeText={(value) => amountChangedHandler("password", value)}
+        ></Input>
+      </View>
+      <CustomButton buttonStyle={styles.buttonStyle} onPress={loginHandler}>
+        Log In
+      </CustomButton>
+      <CustomButton onPress={signUpHandler}>Create a new user</CustomButton>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    marginHorizontal: 16,
+    marginVertical: 24,
+    gap: 16,
+  },
+  labelStyle: {
+    color: GlobalStyles.colors.gray700,
+  },
+  buttonStyle: {
+    backgroundColor: GlobalStyles.colors.primary800,
+  },
+  formContainer: {
+    backgroundColor: GlobalStyles.colors.primary200,
+    padding: 8,
+  },
+});

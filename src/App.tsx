@@ -1,15 +1,16 @@
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { NavigationContainer, useNavigation } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { StatusBar } from "expo-status-bar";
-import { GlobalStyles } from "@/constants/styles";
 import IconButton from "@/components/ui/IconButton";
+import { GlobalStyles } from "@/constants/styles";
 import AllExpenses from "@/features/expenses/screens/AllExpenses";
 import ManageExpense from "@/features/expenses/screens/ManageExpense";
 import RecentExpenses from "@/features/expenses/screens/RecentExpenses";
 import ExpensesContextProvider from "@/features/expenses/store/expenses-context";
 import { BottomTabsParamList, RootStackParamList } from "@/navigation/types";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { NavigationContainer, useNavigation } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { StatusBar } from "expo-status-bar";
+import Login from "./features/auth/screens/Login";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTabs = createBottomTabNavigator<BottomTabsParamList>();
@@ -83,6 +84,7 @@ export default function App() {
               contentStyle: { backgroundColor: GlobalStyles.colors.primary500 },
             }}
           >
+            <Stack.Screen name="Login" component={Login} />
             <Stack.Screen
               name="ExpenseOverview"
               component={ExpensesOverview}

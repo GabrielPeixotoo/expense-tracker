@@ -1,24 +1,27 @@
+import { GlobalStyles } from "@/constants/styles";
 import {
   StyleProp,
   StyleSheet,
   Text,
   TextInput,
   TextInputProps,
+  TextStyle,
   View,
   ViewStyle,
 } from "react-native";
-import { GlobalStyles } from "@/constants/styles";
 
 type InputProps = TextInputProps & {
   label: string;
-  invalid: boolean;
+  invalid?: boolean;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
 };
 
 export default function Input({
   label,
   style,
   invalid,
+  labelStyle,
   ...textInputConfig
 }: InputProps) {
   const inputStyles = [
@@ -29,7 +32,7 @@ export default function Input({
 
   return (
     <View style={[styles.inputContainer, style]}>
-      <Text style={[styles.label, invalid && styles.invalidLabel]}>
+      <Text style={[styles.label, invalid && styles.invalidLabel, labelStyle]}>
         {label}
       </Text>
       <TextInput style={inputStyles} {...textInputConfig} />
@@ -44,7 +47,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 12,
-    color: GlobalStyles.colors.primary100,
+    color: GlobalStyles.colors.primary200,
     marginBottom: 4,
   },
   input: {
