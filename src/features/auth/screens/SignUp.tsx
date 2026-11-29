@@ -5,6 +5,7 @@ import { Regex } from "@/utils/regex";
 import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
+import { authService } from "../service/authService";
 
 type SignUpFormState = {
   email: { value: string; isValid: boolean };
@@ -31,7 +32,7 @@ export default function SignUp() {
     });
   }
 
-  function loginHandler() {
+  async function loginHandler() {
     const email = inputValues.email.value.trim();
     const password = inputValues.password.value.trim();
 
@@ -48,7 +49,10 @@ export default function SignUp() {
           },
         };
       });
+      return;
     }
+
+    await authService.signUp(email, password);
   }
   function goToLogin() {
     navigation.goBack();
