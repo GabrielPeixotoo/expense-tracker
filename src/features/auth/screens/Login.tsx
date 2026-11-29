@@ -1,6 +1,8 @@
 import CustomButton from "@/components/ui/CustomButton";
 import Input from "@/components/ui/Input";
 import { GlobalStyles } from "@/constants/styles";
+import { Regex } from "@/utils/regex";
+import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -10,7 +12,7 @@ type LoginFormState = {
 };
 
 export default function Login() {
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const navigation = useNavigation();
 
   const [inputValues, setInputValues] = useState<LoginFormState>({
     email: { value: "", isValid: true },
@@ -33,7 +35,7 @@ export default function Login() {
     const email = inputValues.email.value.trim();
     const password = inputValues.password.value.trim();
 
-    const emailIsValid = EMAIL_REGEX.test(email);
+    const emailIsValid = Regex.email.test(email);
     const passwordIsValid = password.length >= 6;
 
     if (!emailIsValid || !passwordIsValid) {
@@ -48,7 +50,9 @@ export default function Login() {
       });
     }
   }
-  function signUpHandler() {}
+  function signUpHandler() {
+    navigation.navigate("SignUp");
+  }
 
   return (
     <View style={styles.container}>

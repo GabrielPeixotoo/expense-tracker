@@ -11,6 +11,7 @@ import { NavigationContainer, useNavigation } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from "expo-status-bar";
 import Login from "./features/auth/screens/Login";
+import SignUp from "./features/auth/screens/SignUp";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTabs = createBottomTabNavigator<BottomTabsParamList>();
@@ -85,6 +86,11 @@ export default function App() {
             }}
           >
             <Stack.Screen name="Login" component={Login} />
+            <Stack.Screen
+              name="SignUp"
+              component={SignUp}
+              options={{ title: "Sign Up" }}
+            />
             <Stack.Screen
               name="ExpenseOverview"
               component={ExpensesOverview}
