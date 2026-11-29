@@ -1,5 +1,6 @@
 import CustomButton from "@/components/ui/CustomButton";
 import Input from "@/components/ui/Input";
+import LoadingOverlay from "@/components/ui/LoadingOverlay";
 import { GlobalStyles } from "@/constants/styles";
 import { Regex } from "@/utils/regex";
 import { useNavigation } from "@react-navigation/native";
@@ -19,6 +20,8 @@ export default function SignUp() {
     email: { value: "", isValid: true },
     password: { value: "", isValid: true },
   });
+
+  const [isLoading, setIsLoading] = useState(false);
 
   function amountChangedHandler(
     inputIdentifier: keyof SignUpFormState,
@@ -52,10 +55,16 @@ export default function SignUp() {
       return;
     }
 
+    setIsLoading(true);
     await authService.signUp(email, password);
+    setIsLoading(false);
   }
   function goToLogin() {
     navigation.goBack();
+  }
+
+  if (isLoading) {
+    return <LoadingOverlay />;
   }
 
   return (
@@ -78,7 +87,7 @@ export default function SignUp() {
         ></Input>
       </View>
       <CustomButton buttonStyle={styles.buttonStyle} onPress={loginHandler}>
-        Log In
+        Sign Up
       </CustomButton>
       <CustomButton onPress={goToLogin}>Go to Login</CustomButton>
     </View>

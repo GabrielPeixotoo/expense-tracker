@@ -1,12 +1,21 @@
 import { authApi } from "@/utils/api";
+import { User } from "../types/user";
 
 const RESOURCE = '/accounts:signUp';
 
+type FirebaseResponse = {
+    email: string,
+    idToken: string,
+    expiresIn: string
+}
+
 export const authService = {
     async login(email: string, password: string) { },
-    async signUp(email: string, password: string) {
-
-        const response = await authApi.post(RESOURCE, { email, password, "returnSecureToken": true });
-        console.log(response);
+    async signUp(email: string, password: string): Promise<User> {
+        const { data } = await authApi.post<FirebaseResponse>(RESOURCE, { email, password, "returnSecureToken": true });
+        return {
+            email: data.email,
+            token: data.idToken
+        }
     },
 }
