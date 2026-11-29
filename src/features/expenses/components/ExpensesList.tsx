@@ -1,4 +1,4 @@
-import { Expense } from "@/types/Expense";
+import { Expense } from "@/features/expenses/types/Expense";
 import { useNavigation } from "@react-navigation/native";
 import { FlatList } from "react-native";
 import ExpenseItem from "./ExpenseItem";

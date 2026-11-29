@@ -1,5 +1,11 @@
-import { create } from 'axios';
+import { create } from "axios";
 
-export const api = create({
-    baseURL: 'https://expense-tracker-rn-f303b-default-rtdb.firebaseio.com'
-});
+const baseURL = process.env.EXPO_PUBLIC_API_URL;
+
+if (!baseURL) {
+  throw new Error(
+    "EXPO_PUBLIC_API_URL is not set. Copy .env.example to .env.local and restart Metro with `npx expo start -c`.",
+  );
+}
+
+export const api = create({ baseURL });

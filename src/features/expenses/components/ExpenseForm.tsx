@@ -1,10 +1,10 @@
-import { Expense } from "@/types/Expense";
+import { Expense } from "@/features/expenses/types/Expense";
 import { getFormattedDate } from "@/utils/date";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { GlobalStyles } from "../../../constants/styles";
-import CustomButton from "../buttons/CustomButton";
-import Input from "./Input";
+import { GlobalStyles } from "@/constants/styles";
+import CustomButton from "@/components/ui/CustomButton";
+import Input from "@/components/ui/Input";
 
 type ExpenseFormState = {
   amount: { value: string; isValid: boolean };

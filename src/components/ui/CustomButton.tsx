@@ -6,7 +6,7 @@ import {
   View,
   ViewStyle,
 } from "react-native";
-import { GlobalStyles } from "../../../constants/styles";
+import { GlobalStyles } from "@/constants/styles";
 
 type ButtonMode = "flat" | "filled";
 

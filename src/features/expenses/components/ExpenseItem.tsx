@@ -1,7 +1,7 @@
-import { Expense } from "@/types/Expense";
+import { Expense } from "@/features/expenses/types/Expense";
 import { getFormattedDate } from "@/utils/date";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { GlobalStyles } from "../../constants/styles";
+import { GlobalStyles } from "@/constants/styles";
 
 type ExpenseItemProps = {
   expense: Expense;

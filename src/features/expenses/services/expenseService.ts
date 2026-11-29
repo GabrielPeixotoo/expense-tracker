@@ -1,4 +1,4 @@
-import { Expense, ExpenseInputDto } from "@/types/Expense";
+import { Expense, ExpenseInputDto } from "@/features/expenses/types/Expense";
 import { api } from "@/utils/api";
 
 
@@ -19,11 +19,11 @@ export const expenseService = {
     },
 
     async update(id: string, expense: ExpenseInputDto) {
-        api.put(`/expenses/${id}.json`, expense);
+        await api.put(`/expenses/${id}.json`, expense);
     },
 
     async delete(id: string) {
-        api.delete(`/expenses/${id}.json`);
+        await api.delete(`/expenses/${id}.json`);
     },
 
     async get(): Promise<Expense[]> {

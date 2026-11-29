@@ -7,7 +7,7 @@ import {
   View,
   ViewStyle,
 } from "react-native";
-import { GlobalStyles } from "../../../constants/styles";
+import { GlobalStyles } from "@/constants/styles";
 
 type InputProps = TextInputProps & {
   label: string;

@@ -1,20 +1,26 @@
-import ErrorOverlay from "@/components/ErrorOverlay";
-import ExpensesOutput from "@/components/ExpensesOutput";
-import LoadingOverlay from "@/components/LoadingOverlay";
-import { ExpensesContext } from "@/store/expenses-context";
+import ErrorOverlay from "@/components/ui/ErrorOverlay";
+import ExpensesOutput from "@/features/expenses/components/ExpensesOutput";
+import LoadingOverlay from "@/components/ui/LoadingOverlay";
+import { ExpensesContext } from "@/features/expenses/store/expenses-context";
 import { getDateMinusDays } from "@/utils/date";
 import { useContext } from "react";
 
 export default function RecentExpenses() {
-  const { expenses, isLoading, error, clearError } =
+  const { expenses, isLoading, loadError, reload } =
     useContext(ExpensesContext);
 
   if (isLoading) {
     return <LoadingOverlay />;
   }
 
-  if (error) {
-    return <ErrorOverlay message={error} onConfirm={clearError} />;
+  if (loadError) {
+    return (
+      <ErrorOverlay
+        message={loadError}
+        onConfirm={reload}
+        buttonLabel="Try again"
+      />
+    );
   }
 
   const recentExpenses = expenses.filter((expense) => {
