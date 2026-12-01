@@ -76,7 +76,6 @@ export default function Login() {
         "Authentication failed!",
         "Could not log you in. Please check your credentials or try again later!",
       );
-    } finally {
       setIsLoading(false);
     }
   }

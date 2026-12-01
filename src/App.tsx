@@ -10,9 +10,12 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { NavigationContainer, useNavigation } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from "expo-status-bar";
+import { useContext } from "react";
 import Login from "./features/auth/screens/Login";
 import SignUp from "./features/auth/screens/SignUp";
-import AuthContextProvider from "./features/auth/store/authContext";
+import AuthContextProvider, {
+  AuthContext,
+} from "./features/auth/store/authContext";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTabs = createBottomTabNavigator<BottomTabsParamList>();
@@ -73,46 +76,76 @@ function ExpensesOverview() {
   );
 }
 
+function AuthStack() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: GlobalStyles.colors.primary500,
+        },
+        headerTintColor: "white",
+        contentStyle: {
+          backgroundColor: GlobalStyles.colors.primary500,
+        },
+      }}
+    >
+      <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen
+        name="SignUp"
+        component={SignUp}
+        options={{ title: "Sign Up" }}
+      />
+    </Stack.Navigator>
+  );
+}
+
+function AuthenticatedStack() {
+  return (
+    <ExpensesContextProvider>
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: GlobalStyles.colors.primary500,
+          },
+          headerTintColor: "white",
+          contentStyle: {
+            backgroundColor: GlobalStyles.colors.primary500,
+          },
+        }}
+      >
+        <Stack.Screen
+          name="ExpenseOverview"
+          component={ExpensesOverview}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ManageExpense"
+          component={ManageExpense}
+          options={{
+            presentation: "transparentModal",
+            animation: "fade_from_bottom",
+          }}
+        />
+      </Stack.Navigator>
+    </ExpensesContextProvider>
+  );
+}
+
+function Routes() {
+  const authContext = useContext(AuthContext);
+  return (
+    <NavigationContainer>
+      {authContext.isAuthenticated ? <AuthenticatedStack /> : <AuthStack />}
+    </NavigationContainer>
+  );
+}
+
 export default function App() {
   return (
     <>
       <StatusBar style="auto" />
       <AuthContextProvider>
-        <ExpensesContextProvider>
-          <NavigationContainer>
-            <Stack.Navigator
-              screenOptions={{
-                headerStyle: {
-                  backgroundColor: GlobalStyles.colors.primary500,
-                },
-                headerTintColor: "white",
-                contentStyle: {
-                  backgroundColor: GlobalStyles.colors.primary500,
-                },
-              }}
-            >
-              <Stack.Screen name="Login" component={Login} />
-              <Stack.Screen
-                name="SignUp"
-                component={SignUp}
-                options={{ title: "Sign Up" }}
-              />
-              <Stack.Screen
-                name="ExpenseOverview"
-                component={ExpensesOverview}
-                options={{ headerShown: false }}
-              />
-              <Stack.Screen
-                name="ManageExpense"
-                component={ManageExpense}
-                options={{
-                  presentation: "transparentModal",
-                  animation: "fade_from_bottom",
-                }}
-              />
-            </Stack.Navigator>
-          </NavigationContainer>
-        </ExpensesContextProvider>
+        <Routes />
       </AuthContextProvider>
     </>
   );
