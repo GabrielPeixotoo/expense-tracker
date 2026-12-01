@@ -1,10 +1,13 @@
 import CustomButton from "@/components/ui/CustomButton";
 import Input from "@/components/ui/Input";
+import LoadingOverlay from "@/components/ui/LoadingOverlay";
 import { GlobalStyles } from "@/constants/styles";
 import { Regex } from "@/utils/regex";
 import { useNavigation } from "@react-navigation/native";
-import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { useContext, useState } from "react";
+import { Alert, StyleSheet, Text, View } from "react-native";
+import { authService } from "../service/authService";
+import { AuthContext } from "../store/authContext";
 
 type LoginFormState = {
   email: { value: string; isValid: boolean };
@@ -19,6 +22,10 @@ export default function Login() {
     password: { value: "", isValid: true },
   });
 
+  const [isLoading, setIsLoading] = useState(false);
+
+  const authCtx = useContext(AuthContext);
+
   function amountChangedHandler(
     inputIdentifier: keyof LoginFormState,
     inputedValue: string,
@@ -31,7 +38,7 @@ export default function Login() {
     });
   }
 
-  function loginHandler() {
+  function validateInputs(): boolean {
     const email = inputValues.email.value.trim();
     const password = inputValues.password.value.trim();
 
@@ -48,11 +55,41 @@ export default function Login() {
           },
         };
       });
+      return false;
+    }
+    return true;
+  }
+
+  async function loginHandler() {
+    try {
+      if (!validateInputs()) {
+        return;
+      }
+      setIsLoading(true);
+      const user = await authService.login(
+        inputValues.email.value.trim(),
+        inputValues.password.value.trim(),
+      );
+      authCtx.login(user.token);
+    } catch {
+      Alert.alert(
+        "Authentication failed!",
+        "Could not log you in. Please check your credentials or try again later!",
+      );
+    } finally {
+      setIsLoading(false);
     }
   }
   function signUpHandler() {
     navigation.navigate("SignUp");
   }
+
+  if (isLoading) {
+    return <LoadingOverlay />;
+  }
+
+  const containsErrors =
+    !inputValues.email.isValid || !inputValues.password.isValid;
 
   return (
     <View style={styles.container}>
@@ -72,6 +109,9 @@ export default function Login() {
           secureTextEntry
           onChangeText={(value) => amountChangedHandler("password", value)}
         ></Input>
+        {containsErrors && (
+          <Text>O e-mail ou senha são inválidos, digite novamente.</Text>
+        )}
       </View>
       <CustomButton buttonStyle={styles.buttonStyle} onPress={loginHandler}>
         Log In

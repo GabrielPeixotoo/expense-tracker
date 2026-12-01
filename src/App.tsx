@@ -12,6 +12,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from "expo-status-bar";
 import Login from "./features/auth/screens/Login";
 import SignUp from "./features/auth/screens/SignUp";
+import AuthContextProvider from "./features/auth/store/authContext";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTabs = createBottomTabNavigator<BottomTabsParamList>();
@@ -76,37 +77,43 @@ export default function App() {
   return (
     <>
       <StatusBar style="auto" />
-      <ExpensesContextProvider>
-        <NavigationContainer>
-          <Stack.Navigator
-            screenOptions={{
-              headerStyle: { backgroundColor: GlobalStyles.colors.primary500 },
-              headerTintColor: "white",
-              contentStyle: { backgroundColor: GlobalStyles.colors.primary500 },
-            }}
-          >
-            <Stack.Screen name="Login" component={Login} />
-            <Stack.Screen
-              name="SignUp"
-              component={SignUp}
-              options={{ title: "Sign Up" }}
-            />
-            <Stack.Screen
-              name="ExpenseOverview"
-              component={ExpensesOverview}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="ManageExpense"
-              component={ManageExpense}
-              options={{
-                presentation: "transparentModal",
-                animation: "fade_from_bottom",
+      <AuthContextProvider>
+        <ExpensesContextProvider>
+          <NavigationContainer>
+            <Stack.Navigator
+              screenOptions={{
+                headerStyle: {
+                  backgroundColor: GlobalStyles.colors.primary500,
+                },
+                headerTintColor: "white",
+                contentStyle: {
+                  backgroundColor: GlobalStyles.colors.primary500,
+                },
               }}
-            />
-          </Stack.Navigator>
-        </NavigationContainer>
-      </ExpensesContextProvider>
+            >
+              <Stack.Screen name="Login" component={Login} />
+              <Stack.Screen
+                name="SignUp"
+                component={SignUp}
+                options={{ title: "Sign Up" }}
+              />
+              <Stack.Screen
+                name="ExpenseOverview"
+                component={ExpensesOverview}
+                options={{ headerShown: false }}
+              />
+              <Stack.Screen
+                name="ManageExpense"
+                component={ManageExpense}
+                options={{
+                  presentation: "transparentModal",
+                  animation: "fade_from_bottom",
+                }}
+              />
+            </Stack.Navigator>
+          </NavigationContainer>
+        </ExpensesContextProvider>
+      </AuthContextProvider>
     </>
   );
 }
