@@ -1,3 +1,4 @@
+import { useAuthenticatedUser } from "@/features/auth/hooks/useAuthenticatedUser";
 import { expenseService } from "@/features/expenses/services/expenseService";
 import { Expense, ExpenseInputDto } from "@/features/expenses/types/Expense";
 import {
@@ -75,8 +76,8 @@ export default function ExpensesContextProvider({
   const [reloadKey, setReloadKey] = useState<number>(0);
   const [expensesState, dispatch] = useReducer(expensesReducer, []);
 
-  // Runs a write operation. The error is stored for the UI and rethrown so
-  // the caller knows it failed (and can stay on the screen).
+  const authCtx = useAuthenticatedUser();
+
   async function save(errorMessage: string, operation: () => Promise<void>) {
     setIsSaving(true);
     setSaveError("");
@@ -92,21 +93,21 @@ export default function ExpensesContextProvider({
 
   function addExpense(expense: ExpenseInputDto) {
     return save("An error occurred while adding expense.", async () => {
-      const firebaseId = await expenseService.add(expense);
+      const firebaseId = await expenseService.add(authCtx.id, expense);
       dispatch({ type: "ADD", payload: { id: firebaseId, ...expense } });
     });
   }
 
   function updateExpense(id: string, expense: ExpenseInputDto) {
     return save("An error occurred while updating expense.", async () => {
-      await expenseService.update(id, expense);
+      await expenseService.update(authCtx.id, id, expense);
       dispatch({ type: "UPDATE", payload: { id, expense } });
     });
   }
 
   function deleteExpense(id: string) {
     return save("An error occurred while deleting expense.", async () => {
-      await expenseService.delete(id);
+      await expenseService.delete(authCtx.id, id);
       dispatch({ type: "DELETE", payload: id });
     });
   }
@@ -141,7 +142,7 @@ export default function ExpensesContextProvider({
 
     async function load() {
       try {
-        const expenses = await expenseService.get();
+        const expenses = await expenseService.get(authCtx.id);
         if (!cancelled) dispatch({ type: "SET", payload: expenses });
       } catch {
         if (!cancelled) {
@@ -157,7 +158,7 @@ export default function ExpensesContextProvider({
     return () => {
       cancelled = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, authCtx]);
 
   return (
     <ExpensesContext.Provider value={value}>

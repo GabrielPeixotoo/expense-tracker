@@ -70,8 +70,9 @@ export default function Login() {
         inputValues.email.value.trim(),
         inputValues.password.value.trim(),
       );
-      authCtx.login(user.token);
-    } catch {
+      authCtx.login(user);
+    } catch (e) {
+      console.log(e);
       Alert.alert(
         "Authentication failed!",
         "Could not log you in. Please check your credentials or try again later!",

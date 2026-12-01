@@ -100,6 +100,8 @@ function AuthStack() {
 }
 
 function AuthenticatedStack() {
+  const authContext = useContext(AuthContext);
+
   return (
     <ExpensesContextProvider>
       <Stack.Navigator
@@ -111,12 +113,21 @@ function AuthenticatedStack() {
           contentStyle: {
             backgroundColor: GlobalStyles.colors.primary500,
           },
+          headerLeft: () => (
+            <IconButton
+              icon="log-out-outline"
+              onPress={authContext.logout}
+              color={GlobalStyles.colors.primary50}
+            />
+          ),
         }}
       >
         <Stack.Screen
           name="ExpenseOverview"
           component={ExpensesOverview}
-          options={{ headerShown: false }}
+          options={{
+            headerShown: false,
+          }}
         />
         <Stack.Screen
           name="ManageExpense"

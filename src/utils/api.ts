@@ -8,19 +8,18 @@ if (!baseURL) {
   );
 }
 
-export const api = create({ baseURL });
 
-const baseAuthUrl = "https://identitytoolkit.googleapis.com/v1";
+let authToken = "";
 
-const firebaseApiKey = process.env.EXPO_PUBLIC_FIREBASE_API_KEY;
-
-if (!firebaseApiKey) {
-  throw new Error(
-    "EXPO_PUBLIC_FIREBASE_API_KEY is not set. Add it to .env.local and restart Metro with `npx expo start -c`.",
-  );
+export function setAuthToken(token: string) {
+  authToken = token;
 }
 
-export const authApi = create({
-  baseURL: baseAuthUrl,
-  params: { key: firebaseApiKey },
+export const api = create({ baseURL });
+
+api.interceptors.request.use((config) => {
+  if (authToken) config.params = { ...config.params, auth: authToken };
+  return config;
 });
+
+

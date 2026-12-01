@@ -10,24 +10,24 @@ type FirebaseExpenseItem = {
 
 type FirebaseExpenseResponse = Record<string, FirebaseExpenseItem> | null;
 
-const RESOURCE = '/expenses.json';
+const collection = (userId: string) => `/users/${userId}/expenses`;
 
 export const expenseService = {
-    async add(expense: ExpenseInputDto) {
-        const response = await api.post(RESOURCE, expense);
+    async add(userId: string, expense: ExpenseInputDto) {
+        const response = await api.post(`${collection(userId)}.json`, expense);
         return response.data.name;
     },
 
-    async update(id: string, expense: ExpenseInputDto) {
-        await api.put(`/expenses/${id}.json`, expense);
+    async update(userId: string, id: string, expense: ExpenseInputDto) {
+        await api.put(`${collection(userId)}/${id}.json`, expense);
     },
 
-    async delete(id: string) {
-        await api.delete(`/expenses/${id}.json`);
+    async delete(userId: string, id: string) {
+        await api.delete(`${collection(userId)}/${id}.json`);
     },
 
-    async get(): Promise<Expense[]> {
-        const { data } = await api.get<FirebaseExpenseResponse>(RESOURCE)
+    async get(userId: string,): Promise<Expense[]> {
+        const { data } = await api.get<FirebaseExpenseResponse>(`${collection(userId)}.json`);
         const expenses: Expense[] = [];
         if (!data) {
             return expenses;

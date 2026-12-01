@@ -1,16 +1,18 @@
+import { setAuthToken } from "@/utils/api";
 import { createContext, ReactNode, useState } from "react";
+import { User } from "../types/user";
 
 type AuthContextType = {
-  token: string;
+  user: User | null;
   isAuthenticated: boolean;
-  login: (token: string) => void;
+  login: (user: User) => void;
   logout: () => void;
 };
 
 export const AuthContext = createContext<AuthContextType>({
-  token: "",
+  user: null,
   isAuthenticated: false,
-  login: (token: string) => {},
+  login: (user: User) => {},
   logout: () => {},
 });
 
@@ -19,20 +21,20 @@ export default function AuthContextProvider({
 }: {
   children: ReactNode;
 }) {
-  const [authToken, setAuthToken] = useState<string>("");
+  const [user, setUser] = useState<User | null>(null);
 
-  function login(token: string) {
-    console.log(token);
-    setAuthToken(token);
+  function login(user: User) {
+    setAuthToken(user.token);
+    setUser(user);
   }
-
   function logout() {
     setAuthToken("");
+    setUser(null);
   }
 
   const value = {
-    token: authToken,
-    isAuthenticated: authToken.length > 0,
+    user: user,
+    isAuthenticated: user !== null,
     login: login,
     logout: logout,
   };
