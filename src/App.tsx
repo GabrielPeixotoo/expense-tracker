@@ -9,8 +9,9 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { NavigationContainer, useNavigation } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import Login from "./features/auth/screens/Login";
 import SignUp from "./features/auth/screens/SignUp";
 import AuthContextProvider, {
@@ -38,6 +39,8 @@ function AddExpenseHeaderButton({ tintColor }: { tintColor?: string }) {
 }
 
 function ExpensesOverview() {
+  const authContext = useContext(AuthContext);
+
   return (
     <BottomTabs.Navigator
       screenOptions={{
@@ -47,6 +50,13 @@ function ExpensesOverview() {
         tabBarActiveTintColor: GlobalStyles.colors.accent500,
         headerRight: ({ tintColor }) => (
           <AddExpenseHeaderButton tintColor={tintColor} />
+        ),
+        headerLeft: () => (
+          <IconButton
+            icon="log-out-outline"
+            onPress={authContext.logout}
+            color={GlobalStyles.colors.primary50}
+          />
         ),
       }}
     >
@@ -100,8 +110,6 @@ function AuthStack() {
 }
 
 function AuthenticatedStack() {
-  const authContext = useContext(AuthContext);
-
   return (
     <ExpensesContextProvider>
       <Stack.Navigator
@@ -113,13 +121,6 @@ function AuthenticatedStack() {
           contentStyle: {
             backgroundColor: GlobalStyles.colors.primary500,
           },
-          headerLeft: () => (
-            <IconButton
-              icon="log-out-outline"
-              onPress={authContext.logout}
-              color={GlobalStyles.colors.primary50}
-            />
-          ),
         }}
       >
         <Stack.Screen
@@ -142,11 +143,20 @@ function AuthenticatedStack() {
   );
 }
 
+SplashScreen.preventAutoHideAsync();
+
 function Routes() {
-  const authContext = useContext(AuthContext);
+  const { isAuthenticated, isLoading } = useContext(AuthContext);
+
+  useEffect(() => {
+    if (!isLoading) SplashScreen.hide();
+  }, [isLoading]);
+
+  if (isLoading) return null;
+
   return (
     <NavigationContainer>
-      {authContext.isAuthenticated ? <AuthenticatedStack /> : <AuthStack />}
+      {isAuthenticated ? <AuthenticatedStack /> : <AuthStack />}
     </NavigationContainer>
   );
 }

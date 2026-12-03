@@ -158,7 +158,7 @@ export default function ExpensesContextProvider({
     return () => {
       cancelled = true;
     };
-  }, [reloadKey, authCtx]);
+  }, [reloadKey, authCtx.id]);
 
   return (
     <ExpensesContext.Provider value={value}>
